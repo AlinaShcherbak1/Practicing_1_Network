@@ -36,7 +36,7 @@ struct ip* make_ip(uint8_t* tx_buf)
 	p_ip->differentiated_services_code_point_ecn = 0x00;
 	p_ip->total_length = 20;
 	p_ip->identification = 0x1234;
-	p_ip->flags_fragment_offset = 0xE00F;//1110 0000 0000 1111
+	p_ip->flags_fragment_offset.val16 = 0xE00F;//1110 0000 0000 1111
 	p_ip->ttl = 128;
 	p_ip->protocol = 17;
 	p_ip->checksum = 9;

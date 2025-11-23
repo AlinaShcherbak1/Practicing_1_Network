@@ -29,10 +29,8 @@ uint8_t tx_buf[42];
 
 int main()
 {
-
 	struct ethernet_header* p_eth_header = make_ethernet_header(tx_buf); // eather_type = ETH_ARP_PROT
 	struct arp* p_arp = make_arp(tx_buf);
 	//struct ip* p_ip = make_ip(tx_buf);
 	eth_parse_packet(tx_buf, sizeof(tx_buf));
-
 }

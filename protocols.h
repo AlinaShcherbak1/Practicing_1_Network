@@ -9,7 +9,7 @@
 #define ETHERNET_TYPE 1
 #define IPV4_TYPE 8
 
-#define SWAP_WORD(_x) (uint16_t)((((_x) << 8) | ((_x) >> 8))) //SWAP_WORD(0x10+0x04); //при препроцессинге может посчитвться как (0x10+0x04 << 8
+#define SWAP_WORD(_x) (uint16_t)((((_x) << 8) | ((_x) >> 8)))
 #define SWAP_DWORD(_x) (uint32_t) ((SWAP_WORD((_x) & 0xFFFF) << 16) | (SWAP_WORD((_x) >> 16)))
 #define SET_BIT(_val, _bit) ((_val) | (1<<(_bit)))
 #define CLEAR_BIT(_val, _bit) ((_val) & ~(1 << (_bit)))
@@ -44,12 +44,23 @@ struct arp {
     struct ip_adr ip_target;
 };
 
+union flags {
+    struct {
+        uint16_t offset : 13;
+        uint16_t flag_00 : 1;
+        uint16_t flag_DF : 1;
+        uint16_t flag_MF : 1;
+    } ip_flags;
+
+    uint16_t val16;
+}flags;
+
 struct ip {
     uint8_t ver_ihl; 
     uint8_t differentiated_services_code_point_ecn;
     uint16_t total_length;
     uint16_t identification;
-    uint16_t flags_fragment_offset;
+    union flags flags_fragment_offset;
     uint8_t ttl;
     uint8_t protocol;
     uint16_t checksum;
