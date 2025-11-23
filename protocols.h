@@ -53,7 +53,8 @@ union flags {
     } ip_flags;
 
     uint16_t val16;
-}flags;
+};
+extern union flags flags;
 
 struct ip {
     uint8_t ver_ihl; 

@@ -1,5 +1,6 @@
 #include "parsers.h"
-
+#include <stdio.h>
+#include <string.h>
 
 enum err_code eth_parse_protocol_ip(uint8_t* buffer, uint32_t data_size) {
 	if (!buffer || data_size < sizeof(struct ip))

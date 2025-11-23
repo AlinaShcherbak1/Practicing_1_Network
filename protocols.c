@@ -1,10 +1,13 @@
 #include "protocols.h"
+#include <stdio.h>
 
 struct mac_adr mac_adr_sender = { 0x01,0x02,0x03,0x04,0x05,0x06 };
 struct mac_adr mac_adr_target = { 0x0A,0x0B,0x0C,0x0D,0x0E,0x0F };
 struct mac_adr mac_adr_broadcast = { 0xFF,0xFF,0xFF,0xFF,0xFF,0xFF };
 struct ip_adr ip_adr_sender = { 192,168,1,2 };
 struct ip_adr ip_adr_target = { 192,168,2,2 };
+
+union flags flags;
 
 struct arp* make_arp(uint8_t* tx_buf)
 {
@@ -25,6 +28,7 @@ struct arp* make_arp(uint8_t* tx_buf)
 
 	return p_arp;
 }
+
 
 struct ip* make_ip(uint8_t* tx_buf)
 {
@@ -51,7 +55,7 @@ struct ethernet_header* make_ethernet_header(uint8_t* tx_buf)
 	if (!tx_buf)
 		return NULL;
 
-	struct ethernet_header* p_eth_header = (struct ethernet_header*)&tx_buf[0];	//p_eth_header = (struct ethernet_header*) tx_buf; // указывает на 0-ой элемент массива
+	struct ethernet_header* p_eth_header = (struct ethernet_header*)&tx_buf[0];	//p_eth_header = (struct ethernet_header*) tx_buf; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ 0-пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	p_eth_header->dest = mac_adr_target;
 	p_eth_header->source = mac_adr_sender;
 	p_eth_header->eather_type = SWAP_WORD(ETH_ARP_PROT);
